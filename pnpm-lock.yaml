@@ -25,11 +25,17 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
-  apps/services/auth:
+  packages/mongooooo:
+    dependencies:
+      mongoose:
+        specifier: ^9.0.0
+        version: 9.13.6
+
+  services/auth:
     dependencies:
       '@backend/database':
         specifier: workspace:*
-        version: link:../../../packages/mongooooo
+        version: link:../../packages/mongooooo
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -46,12 +52,6 @@ importers:
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
-
-  packages/mongooooo:
-    dependencies:
-      mongoose:
-        specifier: ^9.0.0
-        version: 9.13.6
 
 packages:
 

@@ -1,4 +1,4 @@
-import { connectMongo } from "@backend/database";
+import {connectMongo} from "@backend/database"
 import { logger } from "@buyuldawevv/logger";
 
 import app from "./app.js";
