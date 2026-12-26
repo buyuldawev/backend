@@ -12,19 +12,19 @@ const startServer = async () => {
     });
 
     logger({
-      message: `[AUTH] Connected to ${connection.name}`,
+      message: `[ORDER] Connected to ${connection.name}`,
       type: "success"
     });
 
     app.listen(env.PORT, () => {
       logger({
-        message: `[AUTH] Running on port ${env.PORT}`,
+        message: `[ORDER] Running on port ${env.PORT}`,
         type: "success"
       });
     });
   } catch (error) {
     logger({
-      message: `[AUTH] Startup failed: ${
+      message: `[ORDER] Startup failed: ${
         error instanceof Error ? error.message : String(error)
       }`,
       type: "error"

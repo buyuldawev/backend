@@ -1,0 +1,23 @@
+import express, {type Express} from "express";
+
+import authRoutes from "./routes/auth.route.js";
+import userRoutes from "./routes/user.route.js";
+import { logger } from "@buyuldawevv/logger";
+
+const app: Express = express();
+
+app.use(express.json());
+
+app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
+
+app.get("/health", (_req, res) => {
+  logger({message: "[AUTH] health endpoind..."})
+
+  return res.status(200).json({
+    success: true,
+    service: "auth"
+  });
+});
+
+export default app;
