@@ -6,10 +6,10 @@ import { logger } from "@buyuldawevv/logger";
 
 const app: Express = express();
 
-app.use(express.json());
-
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+
+app.use(express.json());
 
 app.get("/health", (_req, res) => {
   logger({message: "[AUTH] health endpoind..."})

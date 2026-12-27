@@ -1,3 +1,4 @@
+import { logger } from "@buyuldawevv/logger";
 import mongoose, {
   type Connection
 } from "mongoose";
@@ -11,7 +12,8 @@ export const connectMongo = async ({
   uri,
   dbName
 }: MongoConnectionOptions): Promise<Connection> => {
-  const connection = mongoose.createConnection(uri, {
+  try {
+    await mongoose.connect(uri, {
       dbName,
       autoIndex: false,
       maxPoolSize: 10,
@@ -41,14 +43,20 @@ export const connectMongo = async ({
       localAddress: undefined,
       localPort: undefined,
       lookup: undefined
-  });
+    });
 
-  try {
-    await connection.asPromise();
+    logger({
+      message: `[${dbName}] Connected to ${dbName}`,
+      type: "success"
+    });
+    return mongoose.connection;
 
-    return connection;
   } catch (error) {
-    await connection.close().catch(() => undefined);
+    logger({
+      message: `[${dbName}] connection failed...`,
+      type: "error"
+    });
+    await mongoose.disconnect().catch(() => undefined);
     throw error;
   }
 };
