@@ -1,4 +1,3 @@
-
 FROM node:22-alpine
 
 WORKDIR /app
@@ -6,6 +5,7 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY tsconfig.base.json ./
 
 COPY apps ./apps
 COPY services ./services

@@ -6,7 +6,7 @@ const router: Router = Router();
 router.use(
   "/",
   createProxyMiddleware({
-    target: "http://localhost:3002",
+    target: "http://order-service:3002",
     changeOrigin: true
   })
 );

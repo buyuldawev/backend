@@ -6,7 +6,7 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT ?? 3000);
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   logger({
     message: `[BLOG] Running on port ${PORT}`,
     type: "success"

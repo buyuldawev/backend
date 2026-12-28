@@ -7,10 +7,9 @@ import app from "./app.js";
 
 const startServer = async () => {
   try {
-    const connection = await connectMongo({uri: env.MONGODB_URI, dbName: env.MONGODB_DATABASE});
-    logger({message: connection, type: "debug"});
-
-    app.listen(env.PORT, () => {
+    await connectMongo({uri: env.MONGODB_URI, dbName: env.MONGODB_DATABASE});
+  
+    app.listen(env.PORT, '0.0.0.0', () => {
       logger({
         message: `[AUTH] Running on port ${env.PORT}`,
         type: "success"
