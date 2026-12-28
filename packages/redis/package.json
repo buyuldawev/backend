@@ -1,0 +1,20 @@
+{
+    "name": "@backend/redis",
+    "version": "1.0.0",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "private": true,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json"
+    },
+    "dependencies": {
+        "@buyuldawevv/logger": "^2.0.3",
+        "redis": "^6.4.0"
+    }
+}

@@ -15,6 +15,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@buyuldawevv/logger": "^2.0.3",
     "mongoose": "^9.0.0"
   }
 }
