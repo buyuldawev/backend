@@ -1,0 +1,52 @@
+services:
+  ecommer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommer-app
+    command: pnpm --filter @backend/ecommer dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./apps/ecommer/.env
+    environment:
+      NODE_ENV: development
+
+  auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: auth-service
+    command: pnpm --filter @backend/auth dev
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./services/auth/.env
+    environment:
+      NODE_ENV: development
+
+  order:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: order-service
+    command: pnpm --filter @backend/order dev
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./services/order/.env
+    environment:
+      NODE_ENV: development
+
+  product:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: product-service
+    command: pnpm --filter @backend/product dev
+    ports:
+      - "3003:3003"
+    env_file:
+      - ./services/product/.env
+    environment:
+      NODE_ENV: development

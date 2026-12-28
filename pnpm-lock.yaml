@@ -28,7 +28,7 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
-  apps/blog:
+  apps/ecommer:
     dependencies:
       dotenv:
         specifier: ^18.0.10
