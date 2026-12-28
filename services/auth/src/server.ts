@@ -9,6 +9,7 @@ import app from "./app.js";
 const startServer = async () => {
   try {
     await connectMongo({uri: env.MONGODB_URI, dbName: env.MONGODB_DATABASE});
+    // await connectRedis();
 
     app.listen(env.PORT, '0.0.0.0', () => {
       logger({

@@ -16,7 +16,7 @@ const startServer = async () => {
       type: "success"
     });
 
-    app.listen(env.PORT, () => {
+    app.listen(env.PORT, "0.0.0.0", () => {
       logger({
         message: `[ORDER] Running on port ${env.PORT}`,
         type: "success"

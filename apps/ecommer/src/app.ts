@@ -7,7 +7,7 @@ import { logger } from "@buyuldawevv/logger";
 const app: Express = express();
 
 app.use("/api/auth", authRoutes);
-app.use("/api/user", userRoutes);
+app.use("/api/order", userRoutes);
 
 app.use(express.json());
 
