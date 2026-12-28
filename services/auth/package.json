@@ -11,6 +11,7 @@
   "dependencies": {
     "@backend/database": "workspace:*",
     "@backend/redis": "workspace:*",
+    "@buyuldawevv/gen": "^1.0.2",
     "@buyuldawevv/logger": "^2.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
