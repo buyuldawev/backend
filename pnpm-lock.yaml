@@ -136,6 +136,40 @@ importers:
         specifier: ^5.0.6
         version: 5.0.6
 
+  services/otp:
+    dependencies:
+      '@backend/database':
+        specifier: workspace:*
+        version: link:../../packages/mongooooo
+      '@backend/messages':
+        specifier: workspace:*
+        version: link:../../packages/messages
+      '@backend/redis':
+        specifier: workspace:*
+        version: link:../../packages/redis
+      '@buyuldawevv/gen':
+        specifier: ^1.0.2
+        version: 1.0.2
+      '@buyuldawevv/logger':
+        specifier: ^2.0.3
+        version: 2.0.3
+      dotenv:
+        specifier: ^18.0.10
+        version: 18.0.10
+      express:
+        specifier: ^5.3.0
+        version: 5.3.0
+      mongoose:
+        specifier: ^9.13.6
+        version: 9.13.6
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/express':
+        specifier: ^5.0.6
+        version: 5.0.6
+
   services/product:
     dependencies:
       '@backend/database':

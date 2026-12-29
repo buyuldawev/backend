@@ -1,4 +1,4 @@
-import { broker } from "@backend/messages";
+import { publish } from "@backend/messages";
 import { logger } from "@buyuldawevv/logger";
 import { User, UserModel } from "../model/user.model.js";
 
@@ -23,15 +23,8 @@ class AuthService {
         // Create user
         const user = await UserModel.create(data);
 
-        broker.publish(
-            "user.created",
-            new TextEncoder().encode(
-                JSON.stringify({
-                    userId: "123",
-                    name: "Ali",
-                })
-            )
-        );
+        publish("user.registered", { email: user.email });
+
         return user;
     }
 

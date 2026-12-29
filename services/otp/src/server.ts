@@ -18,14 +18,13 @@ const startServer = async () => {
         type: "success"
       });
     });
-
   } catch (error) {
     logger({
       message: `[AUTH] Startup failed: ${
         error instanceof Error ? error.message : String(error)
       }`,
       type: "error"
-    }); 
+    });
 
     process.exit(1);
   }

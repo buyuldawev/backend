@@ -8,7 +8,7 @@ import app from "./app.js";
 
 const startServer = async () => {
   try {
-    await getBrokerStatus();
+    getBrokerStatus();
     await connectMongo({uri: env.MONGODB_URI, dbName: env.MONGODB_DATABASE});
 
     app.listen(env.PORT, '0.0.0.0', () => {

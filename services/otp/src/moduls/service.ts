@@ -1,63 +1,45 @@
-import { broker } from "@backend/messages";
+import { redis } from "@backend/redis";
+import { gen } from "@buyuldawevv/gen";
 import { logger } from "@buyuldawevv/logger";
-import { User, UserModel } from "../model/user.model.js";
 
-interface IRegister {
-    phone_number?: string;
-    pid?: string;
-    email?: string;
-}
+class OtpService {
+  async sendOtp({ email }: { email: string }): Promise<void> {
+    const code = gen.numeric(6);
 
-class AuthService {
-    async register(data: IRegister) {
-        logger({ message: `User registered information: ${data}`, type: "debug" })
-        // Validate identifiers
-        const hasIdentifier = Object.values(data).some(
-            value => value !== undefined && value !== null && value !== ""
-        );
+    const key = `otp:email:${email}`;
 
-        if (!hasIdentifier) {
-            throw new Error("At least one identifier is required");
-        }
+    await redis.set(key, code, {
+      EX: 7200,
+    });
 
-        // Create user
-        const user = await UserModel.create(data);
+    // EmailService orqali yuborish
+    // await EmailService.send({ email, code });
 
-        broker.publish(
-            "user.created",
-            new TextEncoder().encode(
-                JSON.stringify({
-                    userId: "123",
-                    name: "Ali",
-                })
-            )
-        );
-        return user;
+    logger({
+      message: `OTP generated for ${email} - code ${code}`,
+      type: "success",
+    });
+  }
+
+  async verifyOtp({
+    email,
+    code,
+  }: {
+    email: string;
+    code: string;
+  }): Promise<boolean> {
+    const key = `otp:email:${email}`;
+
+    const storedCode = await redis.get(key);
+
+    if (!storedCode || storedCode !== code) {
+      return false;
     }
 
-    async checkme(data: Partial<User>) {
-        const filter = Object.fromEntries(
-            Object.entries(data).filter(
-                ([_, value]) =>
-                    value !== undefined &&
-                    value !== null &&
-                    value !== ""
-            )
-        );
+    await redis.del(key);
 
-        if (!Object.keys(filter).length) {
-            throw new Error("Identifier is required");
-        }
-
-        const exist = await UserModel.findOne(filter);
-
-        return !!exist
-        // return Boolean(await UserModel.exists({
-        //     $or: Object.entries(filter).map(([key, value]) => ({
-        //         [key]: value
-        //     }))
-        // }));
-    }
+    return true;
+  }
 }
 
-export const authService = new AuthService();
+export const otpService = new OtpService();

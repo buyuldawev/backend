@@ -1,9 +1,6 @@
-import {Router} from "express"
-import { authController } from "./controller.js";
+import { Router } from "express";
+import { otpController } from "./controller.js";
 
-const router: Router = Router();
+export const router: Router = Router();
 
-router.post("/register", authController.register);
-router.get("/checkme", authController.checkme);
-
-export {router}
+router.post("/verify", otpController.verify);

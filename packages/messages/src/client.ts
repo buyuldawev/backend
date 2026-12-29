@@ -1,5 +1,5 @@
 import { logger } from "@buyuldawevv/logger";
-import { connect, type NatsConnection } from "nats";
+import { connect, StringCodec, type NatsConnection } from "nats";
 
 let ncx: NatsConnection;
 let status: "success" | "failed" | "connecting" = "connecting";
@@ -45,3 +45,5 @@ export const getBrokerStatus = (): void => {
 };
 
 export const broker = await connector().then(() => ncx);
+
+export const sc = StringCodec();

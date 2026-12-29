@@ -1,4 +1,4 @@
-import {connectMongo} from "@backend/database"
+import { connectMongo } from "@backend/database"
 import { logger } from "@buyuldawevv/logger";
 
 import app from "./app.js";
@@ -9,7 +9,12 @@ const startServer = async () => {
   try {
     getBrokerStatus()
 
-    void subscribe("user.created");
+    subscribe(
+      "user.registered",
+      async (data) => {
+        logger({message: data, type: "debug"})
+      }
+    );
 
     const connection = await connectMongo({
       uri: env.MONGODB_URI,
@@ -24,9 +29,8 @@ const startServer = async () => {
     });
   } catch (error) {
     logger({
-      message: `[ORDER] Startup failed: ${
-        error instanceof Error ? error.message : String(error)
-      }`,
+      message: `[ORDER] Startup failed: ${error instanceof Error ? error.message : String(error)
+        }`,
       type: "error"
     });
 
