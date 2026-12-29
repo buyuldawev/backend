@@ -3,17 +3,17 @@ import { logger } from "@buyuldawevv/logger";
 
 import app from "./app.js";
 import { env } from "./configs/env.config.js";
+import { subscribe, getBrokerStatus } from "@backend/messages";
 
 const startServer = async () => {
   try {
+    getBrokerStatus()
+
+    void subscribe("user.created");
+
     const connection = await connectMongo({
       uri: env.MONGODB_URI,
       dbName: env.MONGODB_DATABASE
-    });
-
-    logger({
-      message: `[ORDER] Connected to ${connection.name}`,
-      type: "success"
     });
 
     app.listen(env.PORT, "0.0.0.0", () => {

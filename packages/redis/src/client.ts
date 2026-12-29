@@ -11,6 +11,7 @@ redis.on('error', (error: Error) => {
 
 export const connectRedis = async () => {
   if (!redis.isOpen) {
-    await redis.connect();
+    const connector = await redis.connect();
+    logger({message: `Redis connection status: ${connector}`, type: "info"})
   }
 };

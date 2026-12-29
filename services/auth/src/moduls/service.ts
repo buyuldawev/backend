@@ -1,3 +1,4 @@
+import { broker } from "@backend/messages";
 import { logger } from "@buyuldawevv/logger";
 import { User, UserModel } from "../model/user.model.js";
 
@@ -9,7 +10,7 @@ interface IRegister {
 
 class AuthService {
     async register(data: IRegister) {
-        logger({message: `User registered information: ${data}`, type: "debug"})
+        logger({ message: `User registered information: ${data}`, type: "debug" })
         // Validate identifiers
         const hasIdentifier = Object.values(data).some(
             value => value !== undefined && value !== null && value !== ""
@@ -22,6 +23,15 @@ class AuthService {
         // Create user
         const user = await UserModel.create(data);
 
+        broker.publish(
+            "user.created",
+            new TextEncoder().encode(
+                JSON.stringify({
+                    userId: "123",
+                    name: "Ali",
+                })
+            )
+        );
         return user;
     }
 

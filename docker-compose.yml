@@ -5,6 +5,15 @@ services:
     restart: unless-stopped
     ports:
       - "6379:6379"
+      
+  nats:
+    image: nats:2
+    container_name: nats
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    command: ["-js", "-m", "8222"]
+
   ecommer:
     build:
       context: .
@@ -43,6 +52,7 @@ services:
       - ./services/order/.env
     environment:
       NODE_ENV: development
+  
 
     
 
