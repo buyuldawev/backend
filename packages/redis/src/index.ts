@@ -1,1 +1,1 @@
-export { redis, connectRedis } from './client';
+export { redis, connectRedis } from './client.js';

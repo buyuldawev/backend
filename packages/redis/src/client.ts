@@ -6,12 +6,28 @@ export const redis = createClient({
 });
 
 redis.on('error', (error: Error) => {
-    logger({message: `[REDIS ERROR] ${error}`})
+  logger({ message: `[REDIS ERROR] ${error}` })
 });
 
-export const connectRedis = async () => {
-  if (!redis.isOpen) {
-    const connector = await redis.connect();
-    logger({message: `Redis connection status: ${connector}`, type: "info"})
-  }
+
+export const connectRedis = (): void => {
+  void (async () => {
+    try {
+      if (!redis.isOpen) {
+        await redis.connect();
+      }
+
+      logger({
+        message: redis.isReady
+          ? "Redis connected successfully"
+          : "Redis connection is open but not ready",
+        type: redis.isReady ? "success" : "warn",
+      });
+    } catch (error) {
+      logger({
+        message: `Redis connection failed: ${String(error)}`,
+        type: "error",
+      });
+    }
+  })();
 };
